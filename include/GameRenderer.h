@@ -4,8 +4,6 @@
 #include "models/GameState.h"
 #include "models/Snake.h"
 
-#endif //CNAKE_GAMERENDERER_H
-
 #include <ncurses.h>
 
 class GameRenderer {
@@ -39,3 +37,5 @@ class GameRenderer {
 
         //void Render(Game* game);
 };
+
+#endif //CNAKE_GAMERENDERER_H
