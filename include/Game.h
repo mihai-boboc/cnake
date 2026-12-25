@@ -21,7 +21,7 @@ class Game {
             pFood = new Food(pRenderer -> BodyDisplayHeight, pRenderer ->DisplayWidth);
         }
 
-        void UpdateGameState(char direction, Snake * snake, Food * food, GameRenderer* game_state);
+        void UpdateGameState(Snake * snake, Food * food, GameRenderer* pRenderer);
         void Run();
 };
 

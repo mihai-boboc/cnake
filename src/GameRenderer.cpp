@@ -28,6 +28,7 @@ WINDOW* GameRenderer::create_body_window() const {
     int startX = 1;
 
     WINDOW* bodyWindow = newwin(BodyDisplayHeight + 2, DisplayWidth, startY, startX);
+    wtimeout(bodyWindow, 150);
 
     box(bodyWindow, 0, 0);
     mvwprintw(bodyWindow, BodyDisplayHeight / 2, (DisplayWidth - strlen(title))/2, "%s", title);
