@@ -10,10 +10,11 @@ struct Food  {
     int y;
     char symbol = 'X';
 
-    Food(int x, int y) {
-        this->x = x;
-        this->y = y;
+    Food(int maxWidth, int maxHeight) {
+        Generate(maxWidth, maxHeight);
     }
+
+    void Generate(int maxWidth, int maxHeight);
 };
 
 #endif //CNAKE_FOOD_H

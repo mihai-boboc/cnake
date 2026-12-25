@@ -15,6 +15,7 @@ add_executable(cnake src/main.cpp
         include/models/GameState.h
         include/models/Snake.h
         include/models/Point.h
+        src/models/Food.cpp
 )
 
 target_link_libraries(cnake PRIVATE ${CURSES_LIBRARIES})

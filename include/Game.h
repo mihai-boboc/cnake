@@ -12,19 +12,17 @@ class Game {
         GameState* pGameState;
         Snake* pSnake;
         Food* pFood;
-        GameRenderer Renderer;
+        GameRenderer* pRenderer;
 
         Game() {
             pGameState = new GameState();
-            Renderer = GameRenderer();
-            pSnake = new Snake(Renderer.BodyDisplayHeight / 2, Renderer.DisplayWidth / 2);
-            pFood = GenerateFood();
+            pRenderer = new GameRenderer();
+            pSnake = new Snake(pRenderer -> BodyDisplayHeight / 2, pRenderer -> DisplayWidth / 2);
+            pFood = new Food(pRenderer -> BodyDisplayHeight, pRenderer ->DisplayWidth);
         }
 
-    void Run();
-
-    private:
-        Food* GenerateFood();
+        void UpdateGameState(char direction, Snake * snake, Food * food, GameRenderer* game_state);
+        void Run();
 };
 
 #endif //CNAKE_GAME_H
