@@ -1,10 +1,10 @@
 #ifndef CNAKE_GAMERENDERER_H
 #define CNAKE_GAMERENDERER_H
+#include "models/Food.h"
+#include "models/GameState.h"
+#include "models/Snake.h"
 
 #endif //CNAKE_GAMERENDERER_H
-#include "../src/models/Snake.cpp"
-#include "../src/models/Food.cpp"
-#include "../src/models/GameState.cpp"
 
 #include <ncurses.h>
 
