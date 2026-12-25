@@ -4,7 +4,6 @@
 
 void Game::Run() {
     while (pGameState->state != Exiting) {
-
         if (pGameState->state != Running ) {
             pRenderer->RenderMenu(pGameState);
         }
@@ -23,8 +22,6 @@ void Game::Run() {
 }
 
 void Game :: UpdateGameState (Snake* pSnake, Food* pFood, GameRenderer* pRenderer) {
-
-
     char direction = wgetch(pRenderer -> Body);
 
     switch(direction) {
@@ -43,6 +40,14 @@ void Game :: UpdateGameState (Snake* pSnake, Food* pFood, GameRenderer* pRendere
         case RIGHT: headY += 1; break;
         case LEFT: headY -= 1; break;
     }
+
+    if ( headX <= 0 || headX >= pRenderer->BodyDisplayHeight
+        || headY <= 0 || headX >= pRenderer->DisplayWidth) {
+        pGameState -> state = GameOver;
+        return;
+    }
+
+
 
     std::vector<Point*> updatedSnake = {};
     if (pFood->x == headX && pFood->y == headY) {
@@ -69,5 +74,4 @@ void Game :: UpdateGameState (Snake* pSnake, Food* pFood, GameRenderer* pRendere
 
         pSnake -> Body = updatedSnake;
     }
-
 }

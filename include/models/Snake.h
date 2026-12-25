@@ -19,7 +19,7 @@ struct Snake {
 
     Snake(int x, int y) {
         for (int i = 0; i < StartSize; i++) {
-            Body.emplace_back(new Point(x + i, y));
+            Body.emplace_back(new Point(x, y + i));
         }
     }
 
