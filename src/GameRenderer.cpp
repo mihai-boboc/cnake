@@ -29,6 +29,7 @@ WINDOW* GameRenderer::create_body_window() const {
 
     WINDOW* bodyWindow = newwin(BodyDisplayHeight + 2, DisplayWidth, startY, startX);
     wtimeout(bodyWindow, 150);
+    keypad(bodyWindow, true);
 
     box(bodyWindow, 0, 0);
     mvwprintw(bodyWindow, BodyDisplayHeight / 2, (DisplayWidth - strlen(title))/2, "%s", title);
@@ -68,7 +69,7 @@ void GameRenderer :: RenderMenu(GameState* pGameState) {
     };
 
     switch (pGameState->state) {
-        case Booted: choices[0] = "Start";break;
+        case MainMenu: choices[0] = "Start";break;
         case Paused: choices[0] = "Resume";break;
         case GameOver: choices[0] = "Restart";break;
     }
@@ -77,7 +78,6 @@ void GameRenderer :: RenderMenu(GameState* pGameState) {
     int highlight = 0;
 
     wrefresh(Body);
-    keypad(Body, true);
 
     while (true) {
         for (int i = 0; i < choices.size(); i++) {
@@ -100,7 +100,8 @@ void GameRenderer :: RenderMenu(GameState* pGameState) {
             default:
                 break;
         }
-        if (choice == 10) {
+
+        if (choice == 'e') {
             mvwprintw(Body, 1, 1, choices[highlight].c_str());
             break;
         }
@@ -111,8 +112,9 @@ void GameRenderer :: RenderMenu(GameState* pGameState) {
             pGameState -> state = Running;
             break;
         case 1:
-        default:
             pGameState -> state = Exiting;
+            break;
+        default:
             break;
     }
 }
@@ -124,4 +126,8 @@ void GameRenderer::ClearGamePlayWindow() {
 
 void GameRenderer::RefreshGamePlayWindow() {
     wrefresh(Body);
+}
+
+char GameRenderer::GetInput() {
+    return  wgetch(Body);
 }

@@ -2,7 +2,7 @@
 
 #include <cstdlib>
 
-void Food::Generate(int maxWidth, int maxHeight) {
-    x = std::rand() % (maxHeight - 1) + 1;
-    y = std::rand() % (maxWidth - 1) + 1;
+void Food::Spawn() {
+    x = std::rand() % (maxHeight - 2) + 1;
+    y = std::rand() % (maxWidth - 2) + 1;
 }

@@ -6,8 +6,9 @@
 #define CNAKE_GAMESTATE_H
 
 enum StateEnum {
-    Booted,
+    MainMenu,
     Paused,
+    Starting,
     Running,
     GameOver,
     Exiting
@@ -16,7 +17,7 @@ enum StateEnum {
 struct GameState
 {
     int score = 0;
-    StateEnum state = Booted;
+    StateEnum state = MainMenu;
 };
 
 #endif //CNAKE_GAMESTATE_H

@@ -28,12 +28,13 @@ class GameRenderer {
         void RenderMenu(GameState* pGameState);
 
         void ClearGamePlayWindow();
-
         void RefreshGamePlayWindow();
 
+        char GetInput();
+
     private:
-        [[nodiscard]] WINDOW* create_header_window() const;
-        [[nodiscard]] WINDOW* create_body_window() const;
+        WINDOW* create_header_window() const;
+        WINDOW* create_body_window() const;
 
         //void Render(Game* game);
 };

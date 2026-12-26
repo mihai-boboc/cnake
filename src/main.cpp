@@ -12,8 +12,6 @@ int main() {
     auto game = new Game();
     game->Run();
 
-    game->pRenderer->RenderMenu(game->pGameState);
-
     endwin();
     return 0;
 }

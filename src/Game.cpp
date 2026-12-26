@@ -1,35 +1,41 @@
 #include "../include/Game.h"
 
-#include <cstdlib>
+void Game::RenderFrame() {
+    pRenderer->ClearGamePlayWindow();
+    pRenderer->RenderSnake(pSnake);
+    pRenderer->RenderFood(pFood);
+    pRenderer->RefreshGamePlayWindow();
+}
 
 void Game::Run() {
-    while (pGameState->state != Exiting) {
-        if (pGameState->state != Running ) {
+    do {
+        if (pGameState -> state == Starting) {
+            pSnake-> Spawn();
+            pFood -> Spawn();
+            pGameState -> state = Running;
+        }
+
+        if (pGameState->state != MainMenu || pGameState->state != Paused ) {
             pRenderer->RenderMenu(pGameState);
         }
 
-        pRenderer->ClearGamePlayWindow();
         while (pGameState->state == Running) {
-
-            pRenderer->ClearGamePlayWindow();
-            pRenderer->RenderSnake(pSnake);
-            pRenderer->RenderFood(pFood);
-            pRenderer->RefreshGamePlayWindow();
-
-            UpdateGameState(pSnake, pFood, pRenderer);
+            RenderFrame();
+            UpdateFrame();
         }
-    }
+    } while (pGameState->state != Exiting);
 }
 
-void Game :: UpdateGameState (Snake* pSnake, Food* pFood, GameRenderer* pRenderer) {
-    char direction = wgetch(pRenderer -> Body);
+void Game :: UpdateFrame () {
+    char direction = pRenderer -> GetInput();
 
     switch(direction) {
         case 'w' : if (pSnake->CurrentDirection != DOWN) pSnake -> CurrentDirection = UP; break;
         case 's' : if (pSnake->CurrentDirection != UP) pSnake -> CurrentDirection = DOWN; break;
         case 'd' : if (pSnake->CurrentDirection != LEFT) pSnake -> CurrentDirection = RIGHT; break;
         case 'a' : if (pSnake->CurrentDirection != RIGHT) pSnake -> CurrentDirection = LEFT; break;
-    }
+        case 'q' : pGameState -> state = Paused; return;
+}
 
     int headX = pSnake -> Body[0]->x;
     int headY = pSnake -> Body[0]->y;
@@ -42,12 +48,11 @@ void Game :: UpdateGameState (Snake* pSnake, Food* pFood, GameRenderer* pRendere
     }
 
     if ( headX <= 0 || headX >= pRenderer->BodyDisplayHeight
-        || headY <= 0 || headX >= pRenderer->DisplayWidth) {
+        || headY <= 0 || headY >= pRenderer->DisplayWidth) {
         pGameState -> state = GameOver;
+
         return;
     }
-
-
 
     std::vector<Point*> updatedSnake = {};
     if (pFood->x == headX && pFood->y == headY) {
@@ -58,11 +63,9 @@ void Game :: UpdateGameState (Snake* pSnake, Food* pFood, GameRenderer* pRendere
             updatedSnake.push_back(part);
 
         pSnake -> Body = updatedSnake;
-        pFood->Generate(pRenderer -> DisplayWidth, pRenderer -> BodyDisplayHeight);
+        pFood -> Spawn();
     }
     else {
-        std::vector<Point*> updatedSnake = {};
-
         pSnake -> Body.back()-> x = headX;
         pSnake -> Body.back()-> y = headY;
 

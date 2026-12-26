@@ -17,11 +17,15 @@ class Game {
         Game() {
             pGameState = new GameState();
             pRenderer = new GameRenderer();
-            pSnake = new Snake(pRenderer -> BodyDisplayHeight / 2, pRenderer -> DisplayWidth / 2);
+            pSnake = new Snake(pRenderer -> DisplayWidth / 2, pRenderer -> BodyDisplayHeight / 2);
             pFood = new Food(pRenderer ->DisplayWidth , pRenderer ->BodyDisplayHeight);
         }
 
-        void UpdateGameState(Snake * snake, Food * food, GameRenderer* pRenderer);
+        void UpdateFrame();
+        void RenderFrame();
+
+        char GetInput();
+
         void Run();
 };
 

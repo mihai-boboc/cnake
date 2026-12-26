@@ -12,18 +12,23 @@ enum Direction { UP, DOWN, LEFT, RIGHT };
 
 struct Snake {
     Direction CurrentDirection = RIGHT;
-    int StartSize = 3;
+    int startSize = 3;
+    int originWidth;
+    int originHeight;
 
     std::vector<Point*> Body;
     char symbol = 'O';
 
-    Snake(int x, int y) {
-        for (int i = 0; i < StartSize; i++) {
-            Body.emplace_back(new Point(x, y + i));
-        }
+    Snake(const int originWidth, const int originHeight) {
+        this -> originWidth = originWidth;
+        this -> originHeight = originHeight;
+        Spawn();
     }
 
     void Update(char direction);
+    void Spawn();
+    void Clear();
+
 };
 
 #endif //CNAKE_SNAKE_H

@@ -8,13 +8,17 @@
 struct Food  {
     int x;
     int y;
+    int maxWidth;
+    int maxHeight;
     char symbol = 'X';
 
-    Food(int maxWidth, int maxHeight) {
-        Generate(maxWidth, maxHeight);
+    Food(const int maxWidth, const int maxHeight) {
+        this->maxWidth = maxWidth;
+        this->maxHeight = maxHeight;
+        Spawn();
     }
 
-    void Generate(int maxWidth, int maxHeight);
+    void Spawn();
 };
 
 #endif //CNAKE_FOOD_H

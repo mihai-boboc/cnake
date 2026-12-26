@@ -30,3 +30,13 @@ void Snake :: Update(char direction) {
 
     Body = updatedSnake;
 }
+
+void Snake::Clear() {
+    Body = {};
+}
+
+void Snake::Spawn() {
+    for (int i = 0; i < startSize; i++) {
+        Body.emplace_back(new Point(originHeight, originWidth - i));
+    }
+}
