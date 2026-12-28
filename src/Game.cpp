@@ -4,6 +4,7 @@ void Game::RenderFrame() {
     pRenderer->ClearGamePlayWindow();
     pRenderer->RenderSnake(pSnake);
     pRenderer->RenderFood(pFood);
+    pRenderer->RenderScore(Score);
     pRenderer->RefreshGamePlayWindow();
 }
 
@@ -58,6 +59,7 @@ void Game :: UpdateFrame () {
     if (pFood->x == headX && pFood->y == headY) {
 
         updatedSnake.push_back(new Point(headX, headY));
+        Score += 1;
 
         for (auto part: pSnake -> Body)
             updatedSnake.push_back(part);

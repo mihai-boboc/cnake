@@ -13,6 +13,7 @@ class Game {
         Snake* pSnake;
         Food* pFood;
         GameRenderer* pRenderer;
+        int Score = 0;
 
         Game() {
             pGameState = new GameState();

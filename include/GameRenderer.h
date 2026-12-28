@@ -10,7 +10,6 @@ class GameRenderer {
     public:
         WINDOW* Header;
         WINDOW* Body;
-        uint8_t Score;
 
         int DisplayWidth = 48;
         int HeaderDisplayHeight = 3;
@@ -31,6 +30,8 @@ class GameRenderer {
         void RefreshGamePlayWindow();
 
         char GetInput();
+
+        void RenderScore(int score);
 
     private:
         WINDOW* create_header_window() const;

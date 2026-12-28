@@ -22,8 +22,6 @@ WINDOW* GameRenderer::create_header_window() const {
 }
 
 WINDOW* GameRenderer::create_body_window() const {
-    const char* title = "Play window";
-
     int startY = HeaderDisplayHeight + 1;
     int startX = 1;
 
@@ -32,7 +30,6 @@ WINDOW* GameRenderer::create_body_window() const {
     keypad(bodyWindow, true);
 
     box(bodyWindow, 0, 0);
-    mvwprintw(bodyWindow, BodyDisplayHeight / 2, (DisplayWidth - strlen(title))/2, "%s", title);
     wrefresh(bodyWindow);
 
     return bodyWindow;
@@ -130,4 +127,9 @@ void GameRenderer::RefreshGamePlayWindow() {
 
 char GameRenderer::GetInput() {
     return  wgetch(Body);
+}
+
+void GameRenderer::RenderScore(int score) {
+    mvwprintw(Header, 1, (DisplayWidth - 8) / 2, "Score %i", score);
+    wrefresh(Header);
 }
